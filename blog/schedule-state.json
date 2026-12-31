@@ -1,0 +1,47 @@
+{
+  "_readme": [
+    "Tracks which city each recurring blog series covers next.",
+    "nextIndex is the zero-based position in that rotation's cities list for the NEXT post.",
+    "After publishing, set lastPublished to the new post, then add 1 to nextIndex. After the last city, go back to 0.",
+    "A city can appear more than once in a list on purpose. Follow nextIndex, not the city name.",
+    "slug is the file name in blog/ without .html. Dates are YYYY-MM-DD."
+  ],
+  "rotations": {
+    "local": {
+      "description": "Weekly local news post.",
+      "cities": [
+        "Northville",
+        "Novi",
+        "Plymouth",
+        "Canton",
+        "Livonia",
+        "Royal Oak"
+      ],
+      "nextIndex": 1,
+      "lastPublished": {
+        "city": "Northville",
+        "date": "2026-12-31",
+        "slug": "northville-local-news-january-2027"
+      }
+    },
+    "market": {
+      "description": "Housing market update post.",
+      "cities": [
+        "Northville",
+        "Novi",
+        "Plymouth",
+        "Northville",
+        "Canton",
+        "Livonia",
+        "Northville",
+        "Royal Oak"
+      ],
+      "nextIndex": 1,
+      "lastPublished": {
+        "city": "Northville",
+        "date": "2026-12-30",
+        "slug": "northville-market-update-december-2026"
+      }
+    }
+  }
+}
