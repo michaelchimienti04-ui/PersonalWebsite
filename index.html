@@ -402,6 +402,7 @@ a { color: inherit; text-decoration: none; }
 .sold-media-stack.two { grid-template-columns: 1fr 1fr; }
 .sold-tag { display: inline-flex; align-items: center; gap: 9px; font-family: var(--font-label); font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--teal); background: var(--teal-tint); border-radius: 100px; padding: 7px 14px; margin-bottom: 18px; }
 .sold-tag .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--seafoam); }
+.sold-tag.restored { color: var(--on-teal); background: var(--teal); margin-left: 10px; }
 .sold-addr { font-family: var(--font-display); font-weight: 700; font-size: clamp(26px, 2.8vw, 36px); line-height: 1.06; margin: 0 0 6px; letter-spacing: -.01em; color: var(--teal); }
 .sold-loc { font-family: var(--font-label); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint); margin: 0 0 20px; }
 .sold-price { font-family: var(--font-display); font-weight: 700; font-size: 30px; color: var(--teal); margin: 0 0 20px; letter-spacing: -.005em; }
@@ -623,8 +624,20 @@ const VALUE = {
 };
 
 /* Recent sales. Real closings with photos. `ask` is left blank on purpose
-   (no original-list-price advertised), so no "over ask" badge shows. */
+   (no original-list-price advertised), so no "over ask" badge shows.
+   Set `restored: true` on a home we restored to add a "Restored" badge. */
 const SOLD = [
+  {
+    addr: '2559 Helen St',
+    loc: 'Detroit · Wayne County',
+    price: '$355,000',
+    ask: '',
+    beds: '4', baths: '3', sqft: '2,400',
+    desc: 'Purchased in April 2026 in far-from-livable condition, this was a full restoration — with one goal at every step: preserving the historic Detroit character that makes these homes special. Six months of careful work later, we sold it for a record price in the area, to the very first buyer we showed it to. That result speaks to the quality of the work and how we presented the home.',
+    flip: true,
+    restored: true,
+    photos: [{ img: 'pictures/sold-2559-helen.jpg', tag: '2559 Helen St' }],
+  },
   {
     addr: '26709 Ashton Dr',
     loc: 'Woodhaven · Wayne County',
@@ -1039,6 +1052,7 @@ function Work() {
                 </div>
                 <div className="sold-info">
                   <span className="sold-tag"><span className="dot"></span>Sold</span>
+                  {p.restored && <span className="sold-tag restored"><span className="dot"></span>Restored</span>}
                   <h3 className="sold-addr">{p.addr}</h3>
                   {p.loc && <p className="sold-loc">{p.loc}</p>}
                   <p className="sold-price">

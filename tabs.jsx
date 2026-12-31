@@ -296,6 +296,7 @@ function Work() {
                 </div>
                 <div className="sold-info">
                   <span className="sold-tag"><span className="dot"></span>Sold</span>
+                  {p.restored && <span className="sold-tag restored"><span className="dot"></span>Restored</span>}
                   <h3 className="sold-addr">{p.addr}</h3>
                   {p.loc && <p className="sold-loc">{p.loc}</p>}
                   <p className="sold-price">

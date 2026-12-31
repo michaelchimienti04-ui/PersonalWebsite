@@ -66,8 +66,20 @@ const VALUE = {
 };
 
 /* Recent sales. Real closings with photos. `ask` is left blank on purpose
-   (no original-list-price advertised), so no "over ask" badge shows. */
+   (no original-list-price advertised), so no "over ask" badge shows.
+   Set `restored: true` on a home we restored to add a "Restored" badge. */
 const SOLD = [
+  {
+    addr: '2559 Helen St',
+    loc: 'Detroit · Wayne County',
+    price: '$355,000',
+    ask: '',
+    beds: '4', baths: '3', sqft: '2,400',
+    desc: 'Purchased in April 2026 in far-from-livable condition, this was a full restoration — with one goal at every step: preserving the historic Detroit character that makes these homes special. Six months of careful work later, we sold it for a record price in the area, to the very first buyer we showed it to. That result speaks to the quality of the work and how we presented the home.',
+    flip: true,
+    restored: true,
+    photos: [{ img: 'pictures/sold-2559-helen.jpg', tag: '2559 Helen St' }],
+  },
   {
     addr: '26709 Ashton Dr',
     loc: 'Woodhaven · Wayne County',
