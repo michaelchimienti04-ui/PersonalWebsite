@@ -9,6 +9,7 @@ const NAV = [
   { id: 'listings', label: 'Listings' },
   { id: 'reels', label: 'Follow Along' },
   { id: 'testimonials', label: 'Reviews' },
+  { id: 'blog', label: 'Blog', href: '/blog/' }, // separate static page, not a section
 ];
 
 const telHref = (p) => `tel:${p.replace(/[^0-9+]/g, '')}`;
@@ -72,7 +73,9 @@ function NavBar({ go }) {
 
           <div className="nav-links">
             {NAV.map((n) => (
-              <button key={n.id} className="nav-link" onClick={() => handle(n.id)}>{n.label}</button>
+              n.href
+                ? <a key={n.id} className="nav-link" href={n.href}>{n.label}</a>
+                : <button key={n.id} className="nav-link" onClick={() => handle(n.id)}>{n.label}</button>
             ))}
           </div>
 
@@ -92,7 +95,9 @@ function NavBar({ go }) {
 
       <div className={`nav-mobile ${menu ? 'open' : ''}`}>
         {NAV.map((n) => (
-          <button className="m-link" key={n.id} onClick={() => handle(n.id)}>{n.label}</button>
+          n.href
+            ? <a key={n.id} href={n.href}>{n.label}</a>
+            : <button className="m-link" key={n.id} onClick={() => handle(n.id)}>{n.label}</button>
         ))}
         <button className="btn btn-sun m-cta" onClick={() => handle('contact')}>Work With Me <Arrow /></button>
       </div>

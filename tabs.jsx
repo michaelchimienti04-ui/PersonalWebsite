@@ -747,6 +747,7 @@ function Footer({ go }) {
             <a onClick={() => go('work')}>Recent Sales</a>
             <a onClick={() => go('listings')}>Listings</a>
             <a onClick={() => go('reels')}>Follow Along</a>
+            <a href="/blog/">Blog</a>
             <a onClick={() => go('contact')}>Work With Me</a>
           </div>
           <div className="footer-col">

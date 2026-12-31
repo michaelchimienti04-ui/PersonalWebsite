@@ -216,14 +216,14 @@ a { color: inherit; text-decoration: none; }
   border-bottom: 1px solid var(--line);
 }
 .nav-inner { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 28px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-.nav-brand { display: flex; align-items: center; gap: 11px; }
+.nav-brand { display: flex; align-items: center; gap: 11px; padding: 0; background: none; border: none; color: inherit; text-align: left; }
 .nav-logo {
-  width: 38px; height: 38px; border-radius: 10px;
+  width: 38px; height: 38px; flex: none; border-radius: 10px;
   background: var(--teal); color: var(--seafoam);
   display: grid; place-items: center;
   font-family: var(--font-display); font-weight: 700; font-size: 17px; letter-spacing: -.01em;
 }
-.nav-brand > span { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; line-height: 1; }
+.nav-brand > span:not(.nav-logo) { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; line-height: 1; }
 .nav-brand-name { display: block; font-family: var(--font-display); font-weight: 700; font-size: 18px; letter-spacing: -.005em; line-height: 1; color: var(--ink); }
 .nav-brand-sub { display: block; font-family: var(--font-label); font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-faint); line-height: 1; }
 .nav-links { display: flex; align-items: center; gap: 6px; }
@@ -251,7 +251,7 @@ a { color: inherit; text-decoration: none; }
 }
 .nav-mobile.open { opacity: 1; transform: none; pointer-events: auto; }
 .nav-mobile a, .nav-mobile button.m-link {
-  font-family: var(--font-display); font-weight: 700; font-size: 30px; letter-spacing: -.01em;
+  font-family: var(--font-display); font-weight: 700; font-size: 30px; line-height: normal; letter-spacing: -.01em;
   color: var(--on-teal); background: none; border: none; text-align: left;
   padding: 12px 0; border-bottom: 1px solid var(--line-dark);
 }
@@ -510,9 +510,12 @@ a { color: inherit; text-decoration: none; }
   .reel-card:nth-child(even) { transform: none; }
   .reel-card:nth-child(even):hover { transform: translateY(-6px); }
 }
-@media (max-width: 920px) {
+/* six nav links need about 1140px before they start wrapping */
+@media (max-width: 1140px) {
   .nav-links { display: none; }
   .nav-burger { display: block; }
+}
+@media (max-width: 920px) {
   .nav-actions .btn:not(.nav-call) { display: none; }
   .hero-inner { grid-template-columns: 1fr; gap: 44px; }
   .hero-media { max-width: 420px; }
@@ -1487,6 +1490,7 @@ function Footer({ go }) {
             <a onClick={() => go('work')}>Recent Sales</a>
             <a onClick={() => go('listings')}>Listings</a>
             <a onClick={() => go('reels')}>Follow Along</a>
+            <a href="/blog/">Blog</a>
             <a onClick={() => go('contact')}>Work With Me</a>
           </div>
           <div className="footer-col">
@@ -1524,6 +1528,7 @@ const NAV = [
   { id: 'listings', label: 'Listings' },
   { id: 'reels', label: 'Follow Along' },
   { id: 'testimonials', label: 'Reviews' },
+  { id: 'blog', label: 'Blog', href: '/blog/' }, // separate static page, not a section
 ];
 
 const telHref = (p) => `tel:${p.replace(/[^0-9+]/g, '')}`;
@@ -1587,7 +1592,9 @@ function NavBar({ go }) {
 
           <div className="nav-links">
             {NAV.map((n) => (
-              <button key={n.id} className="nav-link" onClick={() => handle(n.id)}>{n.label}</button>
+              n.href
+                ? <a key={n.id} className="nav-link" href={n.href}>{n.label}</a>
+                : <button key={n.id} className="nav-link" onClick={() => handle(n.id)}>{n.label}</button>
             ))}
           </div>
 
@@ -1607,7 +1614,9 @@ function NavBar({ go }) {
 
       <div className={`nav-mobile ${menu ? 'open' : ''}`}>
         {NAV.map((n) => (
-          <button className="m-link" key={n.id} onClick={() => handle(n.id)}>{n.label}</button>
+          n.href
+            ? <a key={n.id} href={n.href}>{n.label}</a>
+            : <button className="m-link" key={n.id} onClick={() => handle(n.id)}>{n.label}</button>
         ))}
         <button className="btn btn-sun m-cta" onClick={() => handle('contact')}>Work With Me <Arrow /></button>
       </div>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- build-blog.sh reads the title, description, dates and city from these tags.
+       Keep each tag on one line, with content="..." in double quotes. -->
+  <title>[[TITLE]] | Michael Chimienti</title>
+  <meta name="description" content="[[DESCRIPTION]]" />
+  <meta name="blog:city" content="[[CITY]]" />
+  <link rel="canonical" href="https://michaelchimientirealtor.com/blog/[[SLUG]].html" />
+  <meta name="author" content="Michael Chimienti" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Michael Chimienti, Real Estate" />
+  <meta property="og:title" content="[[TITLE]]" />
+  <meta property="og:description" content="[[DESCRIPTION]]" />
+  <meta property="og:url" content="https://michaelchimientirealtor.com/blog/[[SLUG]].html" />
+  <meta property="og:image" content="https://michaelchimientirealtor.com/pictures/og-image.jpg" />
+  <meta property="article:published_time" content="[[YYYY-MM-DD]]" />
+  <meta property="article:modified_time" content="[[YYYY-MM-DD]]" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="[[TITLE]]" />
+  <meta name="twitter:description" content="[[DESCRIPTION]]" />
+  <meta name="twitter:image" content="https://michaelchimientirealtor.com/pictures/og-image.jpg" />
+  <meta name="theme-color" content="#0E3A38" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E3A38'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%237ECEC1' text-anchor='middle'%3EMC%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="blog.css" />
+  <!-- Google tag (gtag.js), same as the main site -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18251413963"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'AW-18251413963');
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "headline": "[[TITLE]]",
+        "description": "[[DESCRIPTION]]",
+        "url": "https://michaelchimientirealtor.com/blog/[[SLUG]].html",
+        "mainEntityOfPage": "https://michaelchimientirealtor.com/blog/[[SLUG]].html",
+        "image": "https://michaelchimientirealtor.com/pictures/og-image.jpg",
+        "datePublished": "[[YYYY-MM-DD]]",
+        "dateModified": "[[YYYY-MM-DD]]",
+        "inLanguage": "en-US",
+        "about": { "@type": "Place", "name": "[[CITY]], Michigan" },
+        "author": { "@id": "https://michaelchimientirealtor.com/#michael" },
+        "publisher": { "@id": "https://michaelchimientirealtor.com/#agent" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://michaelchimientirealtor.com/#michael",
+        "name": "Michael Chimienti",
+        "jobTitle": "Realtor",
+        "url": "https://michaelchimientirealtor.com/",
+        "image": "https://michaelchimientirealtor.com/pictures/headshot.jpg",
+        "worksFor": { "@id": "https://michaelchimientirealtor.com/#agent" }
+      },
+      {
+        "@type": "RealEstateAgent",
+        "@id": "https://michaelchimientirealtor.com/#agent",
+        "name": "Michael Chimienti, Real Estate",
+        "url": "https://michaelchimientirealtor.com/",
+        "image": "https://michaelchimientirealtor.com/pictures/headshot.jpg",
+        "telephone": "+1-248-567-9930",
+        "email": "michael@socialhousegroup.com",
+        "parentOrganization": { "@type": "Organization", "name": "Social House Group" },
+        "areaServed": [
+          { "@type": "City", "name": "Northville, Michigan" },
+          { "@type": "AdministrativeArea", "name": "Southeast Michigan" }
+        ],
+        "sameAs": [
+          "https://instagram.com/michaelchimientirealtor",
+          "https://tiktok.com/@michaelchimientirealtor",
+          "https://facebook.com/michaelchimientirealtor"
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="blog-page">
+  <nav class="nav-bar" aria-label="Main">
+    <div class="nav-inner">
+      <a class="nav-brand" href="/">
+        <span class="nav-logo">MC</span>
+        <span>
+          <span class="nav-brand-name">Michael Chimienti</span>
+          <span class="nav-brand-sub">SE Michigan Realtor</span>
+        </span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link" href="/">Main Site</a>
+        <a class="nav-link" href="/blog/" aria-current="true">Blog</a>
+      </div>
+      <div class="nav-actions">
+        <a class="btn btn-outline btn-sm nav-call" href="tel:2485679930">Call</a>
+        <a class="btn btn-sun btn-sm" href="sms:2485679930">Text Me</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="blog-wrap">
+    <p class="crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a></p>
+    <article class="post">
+      <header>
+        <h1 class="post-title">[[TITLE]]</h1>
+        <p class="blog-meta">
+          <span class="city-tag">[[CITY]]</span>
+          <time datetime="[[YYYY-MM-DD]]">[[Month D, YYYY]]</time>
+          <span>By Michael Chimienti</span>
+        </p>
+      </header>
+
+      <div class="post-body">
+<!-- ARTICLE START -->
+        <p>[[Opening paragraph: answer the headline question with the numbers.]]</p>
+
+        <h2>[[Subheading]]</h2>
+        <p>[[Text]]</p>
+<!-- ARTICLE END -->
+      </div>
+
+      <section class="post-cta">
+        <h2>[[Call-to-action heading]]</h2>
+        <p>[[One or two sentences inviting the reader to get in touch.]]</p>
+        <div class="cta-row">
+          <a class="btn btn-main" href="tel:2485679930">Call (248) 567-9930</a>
+          <a class="btn" href="sms:2485679930">Text Me</a>
+          <a class="btn" href="mailto:michael@socialhousegroup.com">Email Me</a>
+        </div>
+      </section>
+
+      <section class="author">
+        <img src="../pictures/headshot.jpg" alt="Michael Chimienti" width="92" height="92" />
+        <div>
+          <h2>About Michael Chimienti</h2>
+          <p>Michael is a Realtor and investor with Social House Group. He grew up in Northville, still lives here, and helps people buy and sell across Southeast Michigan.</p>
+        </div>
+      </section>
+
+      <section class="sources">
+        <h2>Sources</h2>
+        <ul>
+          <li>[[Source name, what it covers, as-of date, with a link]]</li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <footer class="footer grain">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="nav-logo">MC</div>
+          <div class="footer-name">Michael Chimienti</div>
+          <p class="footer-tag">Realtor &amp; Investor · Southeast Michigan. Helping Southeast Michigan buy and sell with clarity, candor, and a little less stress.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <a href="/">Main Site</a>
+          <a href="/blog/">Blog</a>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <a href="tel:2485679930">(248) 567-9930</a>
+          <a href="mailto:michael@socialhousegroup.com">michael@socialhousegroup.com</a>
+          <a href="https://instagram.com/michaelchimientirealtor">Instagram</a>
+          <a href="https://tiktok.com/@michaelchimientirealtor">TikTok</a>
+          <a href="https://facebook.com/michaelchimientirealtor">Facebook</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© Michael Chimienti · Brokered by Social House Group</span>
+        <span>michaelchimientirealtor.com</span>
+      </div>
+    </div>
+  </footer>
+  <div class="mobilebar">
+    <div class="mobilebar-inner">
+      <a class="mb-btn" href="tel:2485679930">Call</a>
+      <a class="mb-btn" href="sms:2485679930">Text</a>
+      <a class="mb-btn primary" href="mailto:michael@socialhousegroup.com">Email</a>
+    </div>
+  </div>
+</body>
+</html>
